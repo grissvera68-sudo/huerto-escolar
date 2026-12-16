@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="tarjeta">
+    <h2>{{ cultivo.nombre }}</h2>
+    <p><strong>Especie:</strong> {{ cultivo.especie|default:"No especificada" }}</p>
+    <p><strong>Fecha de siembra:</strong> {{ cultivo.fecha_siembra }}</p>
+    <p><strong>Notas:</strong> {{ cultivo.notas|default:"Sin notas" }}</p>
+    <a href="{% url 'cultivos:lista' %}">← Volver a mis cultivos</a>
+</article>
+{% endblock %}
+

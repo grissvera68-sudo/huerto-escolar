@@ -1,0 +1,50 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Huerto Escolar{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+<header class="encabezado">
+    <div class="marca">
+        <span class="logo">🌷</span>
+        <div>
+            <h1>Huerto Escolar</h1>
+            <p>Cultivando un futuro mejor</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/cultivos/">Mis cultivos</a>
+        <a href="/cultivos/nuevo/">Nuevo cultivo</a>
+
+        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="cerrar">Cerrar sesión</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="contenido">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>🌸 Huerto Escolar | Aprender, sembrar y crecer</p>
+    <small>Un espacio para cuidar la naturaleza</small>
+</footer>
+
+</body>
+</html>
+

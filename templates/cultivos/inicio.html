@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="principal">
+    <p class="etiqueta">CULTIVAR • APRENDER • COMPARTIR</p>
+    <h2>¡Bienvenido a tu Huerto Escolar!</h2>
+    <p>Registra tus cultivos, acompaña su crecimiento y aprende a cuidar la naturaleza.</p>
+    {% if user.is_authenticated %}
+        <a class="boton" href="{% url 'cultivos:lista' %}">Ver mis cultivos</a>
+    {% else %}
+        <a class="boton" href="{% url 'cuentas:registro' %}">Comenzar</a>
+        <a class="boton claro" href="{% url 'login' %}">Ya tengo una cuenta</a>
+    {% endif %}
+</section>
+{% endblock %}
+

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Registrar un cultivo</h2>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar cultivo</button>
+    <a href="{% url 'cultivos:lista' %}">Cancelar</a>
+</form>
+{% endblock %}
+

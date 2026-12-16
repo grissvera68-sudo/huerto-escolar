@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mis cultivos</h2>
+<a class="boton" href="{% url 'cultivos:crear' %}">+ Agregar cultivo</a>
+<div class="rejilla">
+{% for cultivo in cultivos %}
+    <article class="tarjeta">
+        <span class="hojita">🌱</span>
+        <h3>{{ cultivo.nombre }}</h3>
+        <p><strong>Especie:</strong> {{ cultivo.especie|default:"No especificada" }}</p>
+        <p><strong>Siembra:</strong> {{ cultivo.fecha_siembra }}</p>
+        <a href="{% url 'cultivos:detalle' cultivo.pk %}">Ver detalles →</a>
+    </article>
+{% empty %}
+    <p class="tarjeta">Todavía no tienes cultivos registrados. ¡Agrega el primero!</p>
+{% endfor %}
+</div>
+{% endblock %}
+
